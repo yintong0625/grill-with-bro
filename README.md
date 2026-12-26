@@ -8,14 +8,15 @@
 
 ## Why `grill-with-bro`?
 
-In AI-assisted development, engineers have shifted from memorizing every file path and plumbing field to focusing on **behavior, trade-offs, and the few load-bearing fields that actually matter**.
+In AI-assisted development, engineers increasingly shift from memorizing every file path and plumbing field to focusing on **behavior, trade-offs, and the few load-bearing fields that actually matter**.
 
-That creates two opposite failure modes during design alignment:
+Different alignment tasks call for different levels of detail:
 
-- **Raw `grilling`** buries you in file paths, internal helper methods, and incidental columns — forcing an extra *"say it in human language"* turn every round.
-- **Blunt "no jargon" prompts** (like a bare `bro` rewrite) over-correct into vague prose where you can no longer tell which module, state field, or contract you are actually deciding on.
+- **`grilling`** is built for thorough, code-level alignment — great when you want to inspect exact files, functions, and schema columns as you decide.
+- **`bro`** is built for pure, jargon-free restatement — great when you want a quick plain-language takeaway with zero code symbols.
+- **`grill-with-bro`** sits between them for a specific everyday workflow: design-tree alignment framed around user-visible behavior and the few **load-bearing anchors** (key modules and core fields) you need to sign off, while keeping file paths and plumbing details out of the way until you ask.
 
-`grill-with-bro` hits the middle ground: the agent still inspects the real codebase thoroughly in the background, then **filters every question** down to user-visible behavior, real consequences, and the few **load-bearing anchors** you need to make a crisp decision.
+In short, the agent still inspects the real codebase thoroughly in the background, then filters each question to that middle layer.
 
 ---
 
@@ -35,13 +36,13 @@ It is **not** a dumb summary — it is full technical legwork behind a sharp com
 
 ## Same-question 3-way comparison
 
-Look at the exact same refund decision phrased three ways:
+Look at the same refund decision phrased at three different abstraction levels:
 
-| Style | Question | Problem / Strength |
+| Approach | Question | Focus & Best Fit |
 | :--- | :--- | :--- |
-| ❌ **Too granular** *(raw `grilling`)* | *"In `src/services/order/OrderStateMachine.ts`, inside `transitionToRefunded()`, when mutating `refund_reason_code` and `updated_by_actor_id`, should we also call `emitOrderAuditEvent()`?"* | Drowns the decision in paths, helpers, and plumbing — forces you to ask for a translation |
-| ❌ **Too vague** *(over-corrected `bro`)* | *"When a user gets a refund, should the system keep a record?"* | Hides which module and field are actually changing — impossible to sign off safely |
-| ✅ **Just right** *(`grill-with-bro`)* | *"When a refund succeeds, the **Order** module marks `order.status` (the order's lifecycle state) as refunded — should we also emit a ledger entry for **Finance reconciliation**?"* | Plain, concise, grounded in the exact module and field you're committing to |
+| **Code-level (`grilling`)** | *"In `src/services/order/OrderStateMachine.ts`, inside `transitionToRefunded()`, when mutating `refund_reason_code` and `updated_by_actor_id`, should we also call `emitOrderAuditEvent()`?"* | Focuses on exact files, methods, and columns; best when you want implementation-level control upfront |
+| **Pure plain language (`bro`)** | *"When a user gets a refund, should the system keep a record?"* | Strips away all code identifiers; best for quick high-level recaps or non-technical alignment |
+| **Behavior + anchors (`grill-with-bro`)** | *"When a refund succeeds, the **Order** module marks `order.status` (the order's lifecycle state) as refunded — should we also emit a ledger entry for **Finance reconciliation**?"* | Frames the business trade-off in plain language while naming the key module and field being changed; best when you delegate implementation details to the agent but still want to own architectural boundaries |
 
 ---
 
