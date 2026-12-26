@@ -120,6 +120,15 @@ npx skills add yintong0625/grill-with-bro
 
 ---
 
+## 相关技能
+
+| 技能 | 控制维度 | 适用场景 |
+| :--- | :--- | :--- |
+| **`grill-with-bro`**（本仓库） | **表达抽象层** — 人话 + 承重锚点 | 日常方案对齐：关注业务行为与关键字段，过滤掉代码琐碎细节 |
+| [**`grill-with-levels`**](https://github.com/yintong0625/grill-with-levels) | **追问深度** — `light` / `standard` / `brutal` 三档 | 按风险高低控制设计树深度（从快速扫雷到对抗式红队压测） |
+
+---
+
 ## 致谢
 
 - 核心的 **设计树 + frontier** 逐轮追问协议改编自 Matt Pocock 的 [`mattpocock/skills`](https://github.com/mattpocock/skills)（`grilling` / `grill-me`，MIT）。

@@ -116,6 +116,15 @@ Copy [`skills/grill-with-bro/`](skills/grill-with-bro/) into your agent's skills
 
 ---
 
+## Related Skills
+
+| Skill | Focus | Best For |
+| :--- | :--- | :--- |
+| **`grill-with-bro`** *(this repo)* | **Abstraction level** — plain language + load-bearing anchors | Everyday alignment when you want behavior & key fields without code trivia |
+| [**`grill-with-levels`**](https://github.com/yintong0625/grill-with-levels) | **Interrogation depth** — `light` / `standard` / `brutal` tiers | Choosing how deep to walk the design tree (from quick blocker scan to adversarial red-team) |
+
+---
+
 ## Credits
 
 - The **design-tree + frontier** interrogation protocol is adapted from Matt Pocock's [`mattpocock/skills`](https://github.com/mattpocock/skills) (`grilling` / `grill-me`, MIT).
